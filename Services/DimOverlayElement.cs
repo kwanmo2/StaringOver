@@ -8,6 +8,9 @@ namespace StaringOver.Services;
 
 public sealed class DimOverlayElement : FrameworkElement
 {
+    private const double ActiveWindowHoleInsetDip = 1.0;
+    private const double ActiveWindowCornerRadiusDip = 8.0;
+
     public static readonly DependencyProperty CurrentDimmingOpacityProperty =
         DependencyProperty.Register(
             nameof(CurrentDimmingOpacity),
@@ -79,8 +82,8 @@ public sealed class DimOverlayElement : FrameworkElement
         brush.Freeze();
 
         var fullBounds = new Rect(0, 0, ActualWidth, ActualHeight);
-        var hole = GetHoleRect();
-        if (hole is null || hole.Value.IsEmpty)
+        var holeGeometry = GetHoleGeometry();
+        if (holeGeometry is null || holeGeometry.Bounds.IsEmpty)
         {
             drawingContext.DrawRectangle(brush, null, fullBounds);
             return;
@@ -89,11 +92,11 @@ public sealed class DimOverlayElement : FrameworkElement
         var dimGeometry = new CombinedGeometry(
             GeometryCombineMode.Exclude,
             new RectangleGeometry(fullBounds),
-            new RectangleGeometry(hole.Value));
+            holeGeometry);
         drawingContext.DrawGeometry(brush, null, dimGeometry);
     }
 
-    private Rect? GetHoleRect()
+    private Geometry? GetHoleGeometry()
     {
         if (_activeWindowBounds is null)
         {
@@ -109,11 +112,11 @@ public sealed class DimOverlayElement : FrameworkElement
         var source = PresentationSource.FromVisual(this);
         if (source?.CompositionTarget is null)
         {
-            return new Rect(
+            return CreateHoleGeometry(new Rect(
                 intersection.Left - _screenBounds.Left,
                 intersection.Top - _screenBounds.Top,
                 intersection.Width,
-                intersection.Height);
+                intersection.Height));
         }
 
         var transform = source.CompositionTarget.TransformFromDevice;
@@ -124,6 +127,22 @@ public sealed class DimOverlayElement : FrameworkElement
             intersection.Right - _screenBounds.Left,
             intersection.Bottom - _screenBounds.Top));
 
-        return new Rect(topLeft, bottomRight);
+        return CreateHoleGeometry(new Rect(topLeft, bottomRight));
+    }
+
+    private static Geometry? CreateHoleGeometry(Rect hole)
+    {
+        if (hole.IsEmpty)
+        {
+            return null;
+        }
+
+        hole.Inflate(-ActiveWindowHoleInsetDip, -ActiveWindowHoleInsetDip);
+        if (hole.Width <= 1 || hole.Height <= 1)
+        {
+            return null;
+        }
+
+        return new RectangleGeometry(hole, ActiveWindowCornerRadiusDip, ActiveWindowCornerRadiusDip);
     }
 }

@@ -7,6 +7,7 @@ namespace StaringOver.Services;
 public sealed class TrayIconManager : IDisposable
 {
     private readonly SettingsStore _settingsStore;
+    private readonly Icon _icon;
     private readonly WinForms.NotifyIcon _notifyIcon;
     private readonly WinForms.ToolStripMenuItem _toggleItem;
     private readonly WinForms.ToolStripMenuItem _startupItem;
@@ -47,10 +48,11 @@ public sealed class TrayIconManager : IDisposable
         contextMenu.Items.Add("Settings...", null, (_, _) => SettingsRequested?.Invoke(this, EventArgs.Empty));
         contextMenu.Items.Add("Exit", null, (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty));
 
+        _icon = LoadIcon();
         _notifyIcon = new WinForms.NotifyIcon
         {
             ContextMenuStrip = contextMenu,
-            Icon = SystemIcons.Application,
+            Icon = _icon,
             Text = "StaringOver Focus Dimmer",
             Visible = true
         };
@@ -108,6 +110,20 @@ public sealed class TrayIconManager : IDisposable
         menu.DropDownItems.Add(item);
     }
 
+    private static Icon LoadIcon()
+    {
+        var resourceInfo = System.Windows.Application.GetResourceStream(
+            new Uri("pack://application:,,,/Assets/StaringOver.ico", UriKind.Absolute));
+
+        if (resourceInfo?.Stream is null)
+        {
+            return (Icon)SystemIcons.Application.Clone();
+        }
+
+        using var icon = new Icon(resourceInfo.Stream);
+        return (Icon)icon.Clone();
+    }
+
     public void Dispose()
     {
         if (_disposed)
@@ -118,5 +134,6 @@ public sealed class TrayIconManager : IDisposable
         _disposed = true;
         _notifyIcon.Visible = false;
         _notifyIcon.Dispose();
+        _icon.Dispose();
     }
 }

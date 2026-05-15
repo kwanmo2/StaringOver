@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="StaringOver meditation lotus icon">
+  <defs>
+    <radialGradient id="backdrop" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#355c58"/>
+      <stop offset="1" stop-color="#142220"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e8f4ef"/>
+      <stop offset="1" stop-color="#8fd6c6"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#72c7b7"/>
+      <stop offset="1" stop-color="#2f8f87"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="116" fill="url(#backdrop)"/>
+  <circle cx="128" cy="128" r="107" fill="none" stroke="#6fc5b6" stroke-opacity=".32" stroke-width="8"/>
+  <path fill="url(#petal)" d="M128 56c25 25 29 60 0 96c-29-36-25-71 0-96z"/>
+  <path fill="url(#leaf)" d="M76 102c37 4 60 27 61 67c-39-4-61-28-61-67z"/>
+  <path fill="url(#leaf)" d="M180 102c-37 4-60 27-61 67c39-4 61-28 61-67z"/>
+  <path fill="#d7f4ed" d="M59 154c38-13 71-3 91 31c-40 13-72 3-91-31z"/>
+  <path fill="#d7f4ed" d="M197 154c-38-13-71-3-91 31c40 13 72 3 91-31z"/>
+  <path fill="none" stroke="#f3fbf8" stroke-linecap="round" stroke-width="10" d="M82 199h92"/>
+  <path fill="none" stroke="#8fd6c6" stroke-linecap="round" stroke-opacity=".8" stroke-width="7" d="M101 218h54"/>
+</svg>

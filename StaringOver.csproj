@@ -9,6 +9,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>StaringOver</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>Assets\StaringOver.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\StaringOver.ico" />
+  </ItemGroup>
 
 </Project>

@@ -4,6 +4,7 @@
         Title="StaringOver Settings"
         Height="430"
         Width="460"
+        Icon="Assets/StaringOver.ico"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
         PreviewKeyDown="WindowPreviewKeyDown">
