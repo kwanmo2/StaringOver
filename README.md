@@ -12,6 +12,7 @@ The app is built as a lightweight tray utility for Windows 10/11 using WPF and W
 - Click-through overlay, so mouse and keyboard input still go to the real windows
 - System tray controls
 - Configurable dimming intensity
+- Dimming modes: Solid, Frosted Glass, Liquid Glass
 - Configurable global toggle shortcut
 - Fade animation with configurable duration
 - Optional launch-at-login
@@ -34,6 +35,7 @@ Run the app and it will start in the system tray.
 In the settings window you can adjust:
 
 - Dimming enabled/disabled
+- Dimming mode
 - Dimming intensity
 - Keyboard shortcut enabled/disabled
 - Shortcut key combination
@@ -91,6 +93,7 @@ If publish fails because `StaringOver.exe` is locked, exit the running tray app 
 - WPF transparent topmost windows provide per-monitor dim overlays.
 - Win32 extended window styles make overlays tool windows, non-activating, layered, and click-through.
 - `RegisterHotKey` provides the global toggle shortcut.
+- Frosted and liquid glass modes are simulated overlay materials. They do not capture or blur real background pixels.
 
 ## Known Limitations
 

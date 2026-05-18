@@ -12,6 +12,7 @@ public sealed class TrayIconManager : IDisposable
     private readonly WinForms.ToolStripMenuItem _toggleItem;
     private readonly WinForms.ToolStripMenuItem _startupItem;
     private readonly List<WinForms.ToolStripMenuItem> _opacityItems = [];
+    private readonly List<WinForms.ToolStripMenuItem> _modeItems = [];
     private AppSettings _settings;
     private bool _disposed;
 
@@ -40,8 +41,14 @@ public sealed class TrayIconManager : IDisposable
         AddOpacityItem(opacityMenu, "Strong (50%)", 0.50);
         AddOpacityItem(opacityMenu, "Deep (70%)", 0.70);
 
+        var modeMenu = new WinForms.ToolStripMenuItem("Dimming mode");
+        AddModeItem(modeMenu, "Solid", DimmingMode.Solid);
+        AddModeItem(modeMenu, "Frosted Glass", DimmingMode.FrostedGlass);
+        AddModeItem(modeMenu, "Liquid Glass", DimmingMode.LiquidGlass);
+
         var contextMenu = new WinForms.ContextMenuStrip();
         contextMenu.Items.Add(_toggleItem);
+        contextMenu.Items.Add(modeMenu);
         contextMenu.Items.Add(opacityMenu);
         contextMenu.Items.Add(_startupItem);
         contextMenu.Items.Add(new WinForms.ToolStripSeparator());
@@ -85,6 +92,11 @@ public sealed class TrayIconManager : IDisposable
         {
             item.Checked = item.Tag is double value && Math.Abs(value - _settings.DimmingOpacity) < 0.01;
         }
+
+        foreach (var item in _modeItems)
+        {
+            item.Checked = item.Tag is DimmingMode mode && mode == _settings.DimmingMode;
+        }
     }
 
     private void ToggleStartup()
@@ -107,6 +119,22 @@ public sealed class TrayIconManager : IDisposable
             Tag = opacity
         };
         _opacityItems.Add(item);
+        menu.DropDownItems.Add(item);
+    }
+
+    private void AddModeItem(WinForms.ToolStripMenuItem menu, string text, DimmingMode mode)
+    {
+        var item = new WinForms.ToolStripMenuItem(text, null, (_, _) =>
+        {
+            _settings.DimmingMode = mode;
+            _settingsStore.Save(_settings);
+            Refresh();
+            SettingsChanged?.Invoke(this, _settings);
+        })
+        {
+            Tag = mode
+        };
+        _modeItems.Add(item);
         menu.DropDownItems.Add(item);
     }
 

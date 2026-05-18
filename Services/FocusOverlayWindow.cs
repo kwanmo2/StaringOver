@@ -41,6 +41,7 @@ public sealed class FocusOverlayWindow : Window
     {
         _settings = settings.Clone();
         _overlayElement.ApplySettings(settings);
+        _overlayElement.SetRenderingActive(_shouldBeVisible);
     }
 
     public void Update(Rectangle? activeWindowBounds)
@@ -59,11 +60,13 @@ public sealed class FocusOverlayWindow : Window
         }
 
         AnimateWindowOpacity(1.0, hideWhenComplete: false);
+        _overlayElement.SetRenderingActive(true);
     }
 
     public void HideDimmer()
     {
         _shouldBeVisible = false;
+        _overlayElement.SetRenderingActive(false);
 
         if (!IsVisible)
         {

@@ -7,6 +7,13 @@ namespace StaringOver;
 
 public partial class MainWindow : Window
 {
+    private static readonly DimmingModeOption[] DimmingModeOptions =
+    [
+        new(DimmingMode.Solid, "Solid"),
+        new(DimmingMode.FrostedGlass, "Frosted Glass"),
+        new(DimmingMode.LiquidGlass, "Liquid Glass")
+    ];
+
     private readonly AppSettings _settings;
     private bool _isLoading;
     private bool _isCapturingHotkey;
@@ -16,6 +23,7 @@ public partial class MainWindow : Window
     public MainWindow(AppSettings settings, HotkeyRegistrationStatus hotkeyStatus)
     {
         InitializeComponent();
+        DimmingModeComboBox.ItemsSource = DimmingModeOptions;
         _settings = settings.Clone();
         LoadSettings();
         SetHotkeyRegistrationStatus(hotkeyStatus);
@@ -37,6 +45,7 @@ public partial class MainWindow : Window
         EnabledCheckBox.IsChecked = _settings.IsEnabled;
         StartupCheckBox.IsChecked = _settings.LaunchAtLogin;
         HotkeyCheckBox.IsChecked = _settings.HotkeyEnabled;
+        DimmingModeComboBox.SelectedItem = DimmingModeOptions.First(option => option.Mode == _settings.DimmingMode);
         IntensitySlider.Value = Math.Round(_settings.DimmingOpacity * 100);
         AnimationSlider.Value = Math.Clamp(_settings.AnimationMilliseconds, 0, 1000);
         UpdateLabels();
@@ -53,6 +62,10 @@ public partial class MainWindow : Window
         _settings.IsEnabled = EnabledCheckBox.IsChecked == true;
         _settings.LaunchAtLogin = StartupCheckBox.IsChecked == true;
         _settings.HotkeyEnabled = HotkeyCheckBox.IsChecked == true;
+        if (DimmingModeComboBox.SelectedItem is DimmingModeOption selectedMode)
+        {
+            _settings.DimmingMode = selectedMode.Mode;
+        }
         _settings.DimmingOpacity = Math.Clamp(IntensitySlider.Value / 100.0, 0.0, 0.8);
         _settings.AnimationMilliseconds = (int)Math.Round(AnimationSlider.Value / 50.0) * 50;
         UpdateLabels();
@@ -159,5 +172,13 @@ public partial class MainWindow : Window
 
         e.Cancel = true;
         Hide();
+    }
+
+    private sealed record DimmingModeOption(DimmingMode Mode, string Label)
+    {
+        public override string ToString()
+        {
+            return Label;
+        }
     }
 }

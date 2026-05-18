@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="StaringOver Settings"
-        Height="430"
+        Height="490"
         Width="460"
         Icon="Assets/StaringOver.ico"
         ResizeMode="NoResize"
@@ -10,6 +10,8 @@
         PreviewKeyDown="WindowPreviewKeyDown">
     <Grid Margin="20">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -28,7 +30,16 @@
                   Checked="SettingChanged"
                   Unchecked="SettingChanged" />
 
-        <DockPanel Grid.Row="1" Margin="0,0,0,6">
+        <TextBlock Grid.Row="1"
+                   Text="Dimming mode"
+                   Margin="0,0,0,6" />
+
+        <ComboBox x:Name="DimmingModeComboBox"
+                  Grid.Row="2"
+                  Height="28"
+                  SelectionChanged="SettingChanged" />
+
+        <DockPanel Grid.Row="3" Margin="0,18,0,6">
             <TextBlock Text="Dimming intensity" DockPanel.Dock="Left" />
             <TextBlock x:Name="IntensityText"
                        DockPanel.Dock="Right"
@@ -36,7 +47,7 @@
         </DockPanel>
 
         <Slider x:Name="IntensitySlider"
-                Grid.Row="2"
+                Grid.Row="4"
                 Minimum="0"
                 Maximum="80"
                 TickFrequency="5"
@@ -44,13 +55,13 @@
                 ValueChanged="SettingChanged" />
 
         <CheckBox x:Name="HotkeyCheckBox"
-                  Grid.Row="3"
+                  Grid.Row="5"
                   Content="Toggle using keyboard shortcut"
                   Margin="0,24,0,8"
                   Checked="SettingChanged"
                   Unchecked="SettingChanged" />
 
-        <DockPanel Grid.Row="4" LastChildFill="True">
+        <DockPanel Grid.Row="6" LastChildFill="True">
             <Button x:Name="HotkeyButton"
                     Content="Ctrl+Alt+D"
                     Width="150"
@@ -63,7 +74,7 @@
                        Foreground="#B00020" />
         </DockPanel>
 
-        <DockPanel Grid.Row="5" Margin="0,24,0,6">
+        <DockPanel Grid.Row="7" Margin="0,24,0,6">
             <TextBlock Text="Animation" DockPanel.Dock="Left" />
             <TextBlock x:Name="AnimationText"
                        DockPanel.Dock="Right"
@@ -71,7 +82,7 @@
         </DockPanel>
 
         <Slider x:Name="AnimationSlider"
-                Grid.Row="6"
+                Grid.Row="8"
                 Minimum="0"
                 Maximum="1000"
                 TickFrequency="50"
@@ -79,14 +90,14 @@
                 ValueChanged="SettingChanged" />
 
         <CheckBox x:Name="StartupCheckBox"
-                  Grid.Row="7"
+                  Grid.Row="9"
                   Content="Launch at login"
                   Margin="0,22,0,0"
                   VerticalAlignment="Top"
                   Checked="SettingChanged"
                   Unchecked="SettingChanged" />
 
-        <StackPanel Grid.Row="8"
+        <StackPanel Grid.Row="10"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
             <Button Content="Close"

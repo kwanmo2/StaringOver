@@ -3,6 +3,7 @@ namespace StaringOver.Models;
 public sealed class AppSettings
 {
     public bool IsEnabled { get; set; } = true;
+    public DimmingMode DimmingMode { get; set; } = DimmingMode.Solid;
     public double DimmingOpacity { get; set; } = 0.35;
     public byte DimColorRed { get; set; } = 0;
     public byte DimColorGreen { get; set; } = 0;
@@ -18,6 +19,7 @@ public sealed class AppSettings
         return new AppSettings
         {
             IsEnabled = IsEnabled,
+            DimmingMode = DimmingMode,
             DimmingOpacity = DimmingOpacity,
             DimColorRed = DimColorRed,
             DimColorGreen = DimColorGreen,
